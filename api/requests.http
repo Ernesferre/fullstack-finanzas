@@ -56,3 +56,17 @@ Content-Type: application/json
 ###
 GET http://localhost:3000/transactions
 Authorization: Bearer {{token}}
+
+###
+DELETE http://localhost:3000/transactions/1a8fa5a4-bf2e-4524-89e8-5632d657de1e
+Authorization: Bearer {{token}}
+
+###
+PATCH http://localhost:3000/transactions/000410d1-84e1-4d26-9b53-8ea96b69b2ad
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": -30000,
+  "description": "Panaderia"
+}
