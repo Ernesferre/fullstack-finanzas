@@ -5,6 +5,7 @@ import { errorHandler } from "./middlewares/errorHandler.js";
 import { authRouter } from "./routes/auth.routes.js";
 import { categoriesRouter } from "./routes/categories.routes.js";
 import { transactionsRouter } from "./routes/transactions.routes.js";
+import { summaryRouter } from "./routes/summary.routes.js";
 
 export const app = express();
 app.use(express.json());
@@ -19,5 +20,6 @@ app.get("/health", async (_req, res) => {
 app.use("/auth", authRouter);
 app.use("/categories", categoriesRouter);
 app.use("/transactions", transactionsRouter);
+app.use("/summary", summaryRouter);
 
 app.use(errorHandler); // siempre al final

@@ -45,11 +45,11 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "type": "EXPENSE",
-  "currency": "ARS",
-  "amount": 15000,
+  "type": "INCOME",
+  "currency": "USD",
+  "amount": 20000,
   "date": "2026-11-24",
-  "description": "Supermercado",
+  "description": "Moto",
   "categoryId": "92dc9ca8-7993-4bc9-8ca1-49f253017c5e"
 }
 
@@ -73,4 +73,8 @@ Content-Type: application/json
 
 ###
 GET http://localhost:3000/transactions?month=2026-11
+Authorization: Bearer {{token}}
+
+###
+GET http://localhost:3000/summary?month=2026-11
 Authorization: Bearer {{token}}
