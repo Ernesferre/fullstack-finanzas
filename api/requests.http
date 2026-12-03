@@ -70,3 +70,7 @@ Content-Type: application/json
   "amount": -30000,
   "description": "Panaderia"
 }
+
+###
+GET http://localhost:3000/transactions?month=2026-11
+Authorization: Bearer {{token}}

@@ -16,6 +16,10 @@ const transactionSchema = z.object({
   categoryId: z.string().optional(),
 });
 
+const listQuerySchema = z.object({
+  month: z.string().regex(/^\d{4}-\d{2}$/).optional(), // formato "2026-12"
+});
+
 // Crear un movimiento
 transactionsRouter.post("/", async (req, res) => {
   const data = transactionSchema.parse(req.body);
@@ -34,10 +38,20 @@ transactionsRouter.post("/", async (req, res) => {
   res.status(201).json(transaction);
 });
 
-// Listar mis movimientos, del más nuevo al más viejo
-transactionsRouter.get("/", async (_req, res) => {
+// Listar mis movimientos (opcional: ?month=2026-12)
+transactionsRouter.get("/", async (req, res) => {
+  const { month } = listQuerySchema.parse(req.query);
+
+  let dateFilter = {};
+  if (month) {
+    const [year, monthNumber] = month.split("-").map(Number); // "2026-12" → [2026, 12]
+    const start = new Date(Date.UTC(year, monthNumber - 1, 1)); // 1 de diciembre
+    const end = new Date(Date.UTC(year, monthNumber, 1));       // 1 de enero
+    dateFilter = { date: { gte: start, lt: end } };
+  }
+
   const transactions = await prisma.transaction.findMany({
-    where: { userId: res.locals.userId },
+    where: { userId: res.locals.userId, ...dateFilter },
     orderBy: { date: "desc" },
     include: { category: true },
   });
@@ -54,7 +68,6 @@ transactionsRouter.delete("/:id", async (req, res) => {
 
   res.status(204).send();
 });
-
 
 // Editar un movimiento
 transactionsRouter.patch("/:id", async (req, res) => {
@@ -75,6 +88,11 @@ transactionsRouter.patch("/:id", async (req, res) => {
   if (result.count === 0) throw new AppError(404, "Movimiento no encontrado");
 
   // updateMany no devuelve el movimiento, así que lo buscamos para responder
-  const transaction = await prisma.transaction.findUnique({ where: { id: req.params.id } });
+  const transaction = await prisma.transaction.findUnique({
+    where: { id: req.params.id },
+  });
   res.json(transaction);
-});
+})
+
+
+
