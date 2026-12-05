@@ -6,8 +6,10 @@ import { authRouter } from "./routes/auth.routes.js";
 import { categoriesRouter } from "./routes/categories.routes.js";
 import { transactionsRouter } from "./routes/transactions.routes.js";
 import { summaryRouter } from "./routes/summary.routes.js";
+import cors from "cors";
 
 export const app = express();
+app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 app.use(cookieParser());
 
