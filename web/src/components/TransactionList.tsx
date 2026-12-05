@@ -9,7 +9,13 @@ function formatAmount(amount: string) {
   return Number(amount).toLocaleString("es-AR", { minimumFractionDigits: 2 });
 }
 
-export function TransactionList({ transactions }: { transactions: Transaction[] }) {
+type Props = {
+  transactions: Transaction[];
+  onEdit: (transaction: Transaction) => void;
+  onDelete: (id: string) => void;
+};
+
+export function TransactionList({ transactions, onEdit, onDelete }: Props) {
   if (transactions.length === 0) return <p>No hay movimientos este mes.</p>;
 
   return (
@@ -20,6 +26,7 @@ export function TransactionList({ transactions }: { transactions: Transaction[] 
           <th>Descripción</th>
           <th>Categoría</th>
           <th>Monto</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -30,6 +37,14 @@ export function TransactionList({ transactions }: { transactions: Transaction[] 
             <td>{t.category?.name ?? "-"}</td>
             <td style={{ color: t.type === "INCOME" ? "green" : "red" }}>
               {t.type === "INCOME" ? "+" : "-"} {t.currency} {formatAmount(t.amount)}
+            </td>
+            <td>
+              <button onClick={() => onEdit(t)} title="Editar">
+                ✏️
+              </button>
+              <button onClick={() => onDelete(t.id)} title="Borrar">
+                🗑
+              </button>
             </td>
           </tr>
         ))}

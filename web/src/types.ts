@@ -1,6 +1,18 @@
 export type MovementType = "INCOME" | "EXPENSE";
 export type Currency = "ARS" | "USD";
 
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+};
+
+export type NewUser = {
+  name: string;
+  email: string;
+  password: string;
+};
+
 export type Category = {
   id: string;
   name: string;

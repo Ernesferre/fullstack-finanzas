@@ -11,3 +11,14 @@ export function createTransaction(data: NewTransaction): Promise<Transaction> {
     body: JSON.stringify(data),
   });
 }
+
+export function updateTransaction(id: string, data: NewTransaction): Promise<Transaction> {
+  return apiFetch(`/transactions/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function deleteTransaction(id: string): Promise<void> {
+  await apiFetch(`/transactions/${id}`, { method: "DELETE" });
+}
