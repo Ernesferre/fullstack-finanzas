@@ -7,9 +7,10 @@ import { categoriesRouter } from "./routes/categories.routes.js";
 import { transactionsRouter } from "./routes/transactions.routes.js";
 import { summaryRouter } from "./routes/summary.routes.js";
 import cors from "cors";
+import { env } from "./config/env.js";
 
 export const app = express();
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(cors({ origin: env.FRONTEND_URL }));
 app.use(express.json());
 app.use(cookieParser());
 
