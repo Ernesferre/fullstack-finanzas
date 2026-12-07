@@ -1,6 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { createCategory } from "../services/categories";
 import type { MovementType } from "../types";
+import { Input } from "./ui/Input";
+import { Select } from "./ui/Select";
+import { Button } from "./ui/Button";
 
 export function CategoryForm({ onCreated }: { onCreated: () => void }) {
   const [name, setName] = useState("");
@@ -20,15 +23,17 @@ export function CategoryForm({ onCreated }: { onCreated: () => void }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Nueva categoría</h2>
-      <input placeholder="Nombre" value={name} onChange={(e) => setName(e.target.value)} />
-      <select value={type} onChange={(e) => setType(e.target.value as MovementType)}>
+    <form onSubmit={handleSubmit} className="space-y-3">
+      <h3 className="text-lg font-semibold text-slate-800">Nueva categoría</h3>
+      <Input placeholder="Nombre" value={name} onChange={(e) => setName(e.target.value)} />
+      <Select value={type} onChange={(e) => setType(e.target.value as MovementType)}>
         <option value="EXPENSE">Gasto</option>
         <option value="INCOME">Ingreso</option>
-      </select>
-      <button type="submit">Crear</button>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      </Select>
+      <Button type="submit" variant="secondary" className="w-full">
+        Crear categoría
+      </Button>
+      {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>}
     </form>
   );
 }

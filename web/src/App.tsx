@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getMe, hasToken, logout } from "./services/auth";
 import { Login } from "./components/Login";
 import { Register } from "./components/Register";
+import { Button } from "./components/ui/Button";
 import { TransactionsPage } from "./pages/TransactionsPage";
 import type { User } from "./types";
 
@@ -38,12 +39,21 @@ export default function App() {
   }
 
   return (
-    <div>
-      <header>
-        <span>Hola, {user.name}</span>
-        <button onClick={handleLogout}>Cerrar sesión</button>
+    <div className="min-h-screen bg-slate-100">
+      <header className="bg-white shadow-sm">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+          <h1 className="text-lg font-bold text-slate-800">💰 Mis finanzas</h1>
+          <div className="flex items-center gap-4">
+            <span className="text-sm text-slate-600">Hola, {user.name}</span>
+            <Button variant="secondary" onClick={handleLogout}>
+              Cerrar sesión
+            </Button>
+          </div>
+        </div>
       </header>
-      <TransactionsPage />
+      <main className="mx-auto max-w-5xl p-6">
+        <TransactionsPage />
+      </main>
     </div>
   );
 }

@@ -6,6 +6,8 @@ import { TransactionForm } from "../components/TransactionForm";
 import { TransactionList } from "../components/TransactionList";
 import { CategoryForm } from "../components/CategoryForm";
 import { SummaryCard } from "../components/SummaryCard";
+import { Card } from "../components/ui/Card";
+import { Input } from "../components/ui/Input";
 import type { Category, Summary, Transaction } from "../types";
 
 function currentMonth() {
@@ -63,20 +65,38 @@ export function TransactionsPage() {
   }
 
   return (
-    <div>
-      <h2>Movimientos</h2>
-      <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
-      {error && <p style={{ color: "red" }}>{error}</p>}
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="text-2xl font-bold text-slate-800">Movimientos</h2>
+        <div className="w-44">
+          <Input type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
+        </div>
+      </div>
+
+      {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>}
+
       {summary && <SummaryCard summary={summary} />}
-      <TransactionList transactions={transactions} onEdit={setEditing} onDelete={handleDelete} />
-      <TransactionForm
-        key={editing?.id ?? "new"}
-        categories={categories}
-        editing={editing}
-        onSaved={handleSaved}
-        onCancel={() => setEditing(null)}
-      />
-      <CategoryForm onCreated={() => setCategoriesKey((k) => k + 1)} />
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="overflow-x-auto lg:col-span-2">
+          <TransactionList transactions={transactions} onEdit={setEditing} onDelete={handleDelete} />
+        </Card>
+
+        <div className="space-y-6">
+          <Card>
+            <TransactionForm
+              key={editing?.id ?? "new"}
+              categories={categories}
+              editing={editing}
+              onSaved={handleSaved}
+              onCancel={() => setEditing(null)}
+            />
+          </Card>
+          <Card>
+            <CategoryForm onCreated={() => setCategoriesKey((k) => k + 1)} />
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }
